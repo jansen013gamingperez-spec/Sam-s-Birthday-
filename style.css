@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: sans-serif;
+    background-color: rgb(230, 176, 176);
+}
+
+/* Book */
+.book {
+    position: relative;
+    width: 350px;
+    height: 500px;
+    transition: transform 0.5s;
+}
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+
+}
+
+.front,
+.back {
+    background-color: white;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transition: transform 0.5s;
+}
+
+.front {
+    z-index: 1;
+    backface-visibility: hidden;
+    border-left: 3px solid rgb(117, 113, 124);
+}
+
+.back {
+    z-index: 0;
+}
+
+.front-content,
+.back-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#f1 {
+    background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2FocmxjaXpnM25lMWRpNHJycXhjMW41c2NxNDFweWkxNnVlYjB3aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oYCbsawNw7fA0o6UwI/giphy.gif');
+    background-size: 80% 50%;  
+    background-position: 50% 80%;
+    background-repeat: no-repeat;                                         
+}
+
+/* Text on top of GIF */
+.f1-text {
+    position: absolute;
+    top: 5%;              /* 10% from the top of the page */
+    left: 50%;
+    transform: translateX(-50%); 
+    color: rgb(230, 176, 176);
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow:
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
+
+#f2 {
+     position: relative;
+    width: 100%;
+    height: 100%;
+
+    /* two background images */
+    background-image: url('pic1.jpg'), url('pic5.jpg');
+    
+    /* size of each image (first, second) */
+    background-size: 45% auto, 45% auto;
+    
+    /* position each image (horizontal % / vertical %) */
+    background-position: 50% 10%, 50% 80%;
+    
+    background-repeat: no-repeat, no-repeat;
+}
+
+#f3 {
+     position: relative;
+    width: 100%;
+    height: 100%;
+
+    /* two background images */
+    background-image: url('pic2.jpg'), url('pic4.jpg');
+    
+    /* size of each image (first, second) */
+    background-size: 50% auto, 50% auto;
+    
+    /* position each image (horizontal % / vertical %) */
+    background-position: 50% 10%, 50% 95%;
+    
+    background-repeat: no-repeat, no-repeat;
+}
+
+.back-content {
+    transform: rotateY(180deg)
+}
+
+/* Paper flip effect */
+.flipped .front,
+.flipped .back {
+    transform: rotateY(-180deg);
+}
+
+.b1-text {
+    font-family: Arial, sans-serif;  /* clean readable font */
+    font-size: 1.0rem;               /* adjust as needed */
+    color: black;                     /* text color */
+    line-height: 1.6;                 /* space between lines */
+    text-align: left;                 /* classic letter alignment */
+    padding: 20px;                    /* space from edges */
+    overflow-wrap: break-word;
+}
+
+.b2-text {
+    font-family: Arial, sans-serif;  /* clean readable font */
+    font-size: 1.0rem;               /* adjust as needed */
+    color: black;                     /* text color */
+    line-height: 1.6;                 /* space between lines */
+    text-align: left;                 /* classic letter alignment */
+    padding: 30px;                    /* space from edges */
+    overflow-wrap: break-word;        /* prevent text overflow */
+}
+
+#b3 {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url('pic3.jpg'); /* replace with your image path */
+    background-size: 50% auto;                /* width in % */
+    background-position: 50% 50%;             /* horizontal % / vertical % */
+    background-repeat: no-repeat;
+}
+
+.b3-text {
+     position: absolute;
+    top: 85%;
+    left: 50%;
+    transform: translateX(-50%); 
+    color: rgb(230, 176, 176);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.0;
+    text-shadow:
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
+
+/* Controller Buttons */
+button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.5s;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:hover i {
+    color: #636363;
+}
+
+i {
+    font-size: 50px;
+    color: gray;
+}
+
+/* Paper stack order */
+#p1 {
+    z-index: 3;
+}
+
+#p2 {
+    z-index: 2;
+}
+
+#p3 {
+    z-index: 1;
+}
